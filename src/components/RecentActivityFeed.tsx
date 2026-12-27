@@ -484,7 +484,7 @@ export function RecentActivityFeed({
                       )}
                     >
                       <span className="font-display font-black text-sm sm:text-base">
-                        +{act.km}
+                        +{act.km.toLocaleString("fr-BE", { maximumFractionDigits: 1 })}
                       </span>
                       <span className="text-[10px] font-bold uppercase">km</span>
                     </div>

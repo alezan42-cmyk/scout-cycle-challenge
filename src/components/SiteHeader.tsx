@@ -19,10 +19,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/useAuth";
 import { cn } from "@/lib/utils";
-import logoAlezan from "@/assets/logo-alezan-clair.png";
+import logoAlezanClair from "@/assets/logo-alezan-clair.png";
+import logoAlezan from "@/assets/logo-alezan.png";
 import { HeaderTrim } from "@/components/SeasonalDecor";
 import { PwaInstallButton } from "@/components/PwaInstallButton";
 import { AppTabBar } from "@/components/app/AppTabBar";
+import { IS_TEST_SITE } from "@/lib/testSite";
 import { APP_MAX_WIDTH, isAppMode } from "@/lib/standalone";
 
 interface NavItem {
@@ -163,9 +165,14 @@ export function SiteHeader() {
 
   return (
     <>
+      {IS_TEST_SITE && (
+        <p className="bg-amber-300 px-4 py-2 text-center text-sm font-semibold text-amber-950">
+          Version de test : tu peux tout essayer, rien n’est enregistré.
+        </p>
+      )}
       <header
         className={cn(
-          "site-header sticky top-0 z-50 w-full border-b border-white/10 bg-[var(--header)]/95 text-white shadow-lg backdrop-blur-md",
+          "site-header sticky top-0 z-50 w-full bg-[color-mix(in_oklab,var(--header)_88%,transparent)] text-foreground backdrop-blur-xl backdrop-saturate-150",
           isInstalledApp && "app-shell-header-hidden",
         )}
       >
@@ -184,29 +191,27 @@ export function SiteHeader() {
               <img
                 src={logoAlezan}
                 alt="Logo Alezan 42 Cycling Team"
-                className="h-full w-full object-contain"
+                className="h-full w-full object-contain dark:hidden"
+              />
+              <img
+                src={logoAlezanClair}
+                alt="Logo Alezan 42 Cycling Team"
+                className="hidden h-full w-full object-contain dark:block"
               />
             </span>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-sm sm:text-lg font-black tracking-wider text-white">
-                  ALEZAN-42
-                </span>
-                <span className="hidden rounded-full bg-orange-500/20 border border-orange-500/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300 sm:inline-block">
-                  Défi Vélo
-                </span>
-              </div>
-              <p className="text-[10px] text-amber-300/80 font-medium tracking-wide leading-none sm:text-[11px]">
-                by Aquila 🦅
-              </p>
+              <span className="font-display text-base font-black leading-tight text-foreground sm:text-lg">
+                ALEZAN-42
+              </span>
+              <p className="text-xs font-medium leading-none text-muted-foreground">by Aquila 🦅</p>
             </div>
           </Link>
 
           {/* ============================================================== */}
           {/* NAVIGATION ORDINATEUR : icône + nom sur grand écran, nom déplié au survol sur tablette */}
           {/* ============================================================== */}
-          <nav className="hidden md:flex items-center gap-2">
-            <div className="flex items-center gap-0.5 rounded-xl border border-white/10 bg-white/[0.04] p-1">
+          <nav className="ml-auto hidden md:flex items-center gap-2">
+            <div className="flex items-center gap-0.5">
               {visibleItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = currentPath === item.to;
@@ -219,11 +224,11 @@ export function SiteHeader() {
                     aria-label={item.label}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "group relative flex h-9 items-center rounded-lg px-2.5 text-[13px] font-semibold transition-all duration-300 xl:px-1.5",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40",
+                      "group relative flex h-10 items-center rounded-full px-3 text-[15px] font-semibold transition-all duration-300 xl:px-2.5",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive
-                        ? "bg-[var(--nav-active)] text-[var(--nav-active-foreground)] shadow-sm"
-                        : "text-[var(--nav-icon)] hover:bg-[var(--nav-hover)] hover:text-white",
+                        ? "bg-primary/12 text-foreground [&_svg]:text-primary"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >
                     <Icon
@@ -240,7 +245,7 @@ export function SiteHeader() {
             </div>
 
             {/* Desktop Auth Button */}
-            <div className="ml-1 pl-1 border-l border-white/15">
+            <div className="ml-1 pl-1 border-l border-border">
               {user ? (
                 <Button
                   size="sm"
@@ -248,7 +253,7 @@ export function SiteHeader() {
                   onClick={handleSignOut}
                   title="Déconnexion"
                   aria-label="Déconnexion"
-                  className="group h-9 gap-0 rounded-lg px-2.5 text-white/65 transition-all hover:bg-rose-500/20 hover:text-rose-200"
+                  className="group h-10 gap-0 rounded-full px-3 text-muted-foreground transition-all hover:bg-destructive/10 hover:text-destructive"
                 >
                   <LogOut
                     className="h-[18px] w-[18px] shrink-0 transition-transform group-hover:scale-110"
@@ -262,7 +267,7 @@ export function SiteHeader() {
                 <Button
                   size="sm"
                   asChild
-                  className="rounded-xl bg-primary font-bold text-primary-foreground hover:bg-primary/90 shadow-md transition-all hover:scale-105"
+                  className="h-10 rounded-full bg-primary px-5 text-[15px] font-bold text-primary-foreground hover:bg-primary/90"
                 >
                   <Link to="/auth" className="flex items-center gap-1.5">
                     <LogIn className="h-4 w-4" />
@@ -280,7 +285,7 @@ export function SiteHeader() {
           {/* ============================================================== */}
           <div className="md:hidden flex items-center">
             {user && profile?.totem && (
-              <span className="max-w-20 truncate rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90">
+              <span className="max-w-20 truncate rounded-full bg-muted px-3 py-1.5 text-sm font-semibold text-foreground">
                 {profile.totem}
               </span>
             )}
@@ -337,23 +342,23 @@ export function SiteHeader() {
             aria-label="Autres pages"
           >
             {user && (
-              <div className="border-b border-white/10 bg-black/30 px-4 py-3">
+              <div className="border-b border-border px-4 py-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-500/20 text-sm">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary/12 text-sm">
                       ⚜️
                     </span>
                     <div>
-                      <p className="text-xs font-black text-white">
+                      <p className="text-base font-bold text-foreground">
                         {profile?.totem || profile?.full_name || user.email}
                       </p>
-                      <p className="text-[10px] text-white/60">
+                      <p className="text-sm text-muted-foreground">
                         {profile?.patrol_name || "Membre connecté"}
                       </p>
                     </div>
                   </div>
                   {isAdmin && (
-                    <span className="rounded-full bg-amber-400/20 border border-amber-400/40 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                    <span className="rounded-full bg-primary/12 px-2.5 py-0.5 text-xs font-bold text-primary">
                       Admin
                     </span>
                   )}
@@ -372,44 +377,44 @@ export function SiteHeader() {
                     className={cn(
                       "flex items-center justify-between rounded-xl p-2.5 transition-all",
                       isActive
-                        ? "bg-white/15 text-white shadow-xs font-bold"
-                        : "text-white/80 hover:bg-white/10 hover:text-white",
+                        ? "bg-muted text-foreground font-bold"
+                        : "text-foreground hover:bg-muted",
                     )}
                   >
                     <div className="flex items-center gap-3">
                       <span
                         className={cn(
-                          "grid h-9 w-9 shrink-0 place-items-center rounded-lg border",
+                          "grid h-9 w-9 shrink-0 place-items-center rounded-xl",
                           isActive
-                            ? "border-transparent bg-[var(--nav-active)] text-[var(--nav-active-foreground)]"
-                            : "border-white/10 bg-[var(--nav-hover)] text-[var(--nav-icon)]",
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-primary/12 text-primary",
                         )}
                       >
                         <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
                       </span>
                       <div>
-                        <p className="text-sm font-bold leading-tight">{item.label}</p>
-                        <p className="text-[11px] text-white/50 leading-tight mt-0.5">
+                        <p className="text-base font-semibold leading-tight">{item.label}</p>
+                        <p className="text-sm text-muted-foreground leading-snug mt-0.5">
                           {item.description}
                         </p>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-white/40 shrink-0" />
+                    <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                   </Link>
                 );
               })}
-              <div className="pt-2 mt-2 border-t border-white/10">
+              <div className="pt-2 mt-2 border-t border-border">
                 {user ? (
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="flex w-full items-center justify-between rounded-xl p-2.5 text-rose-300 hover:bg-rose-500/10 transition-colors"
+                    className="flex w-full items-center justify-between rounded-xl p-2.5 text-destructive hover:bg-destructive/10 transition-colors"
                   >
                     <span className="flex items-center gap-3">
                       <LogOut className="h-4 w-4" />
                       <span className="text-sm font-bold">Se déconnecter</span>
                     </span>
-                    <ChevronRight className="h-4 w-4 text-rose-400/50" />
+                    <ChevronRight className="h-4 w-4 text-destructive/60" />
                   </button>
                 ) : (
                   <Link

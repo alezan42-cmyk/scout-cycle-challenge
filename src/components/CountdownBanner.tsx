@@ -198,15 +198,15 @@ export function CountdownBanner({ isAdmin }: { isAdmin: boolean }) {
         <div className="flex flex-col items-center lg:items-end gap-3 shrink-0">
           <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-nowrap">
             <TimeCard value={time.days} label="Jours" />
-            <span className="font-display text-lg sm:text-2xl font-bold text-[color:var(--countdown-accent)] select-none shrink-0">
+            <span className="countdown-separator font-display text-lg sm:text-2xl font-bold text-[color:var(--countdown-accent)] select-none shrink-0">
               :
             </span>
             <TimeCard value={time.hours} label="Heures" />
-            <span className="font-display text-lg sm:text-2xl font-bold text-[color:var(--countdown-accent)] select-none shrink-0">
+            <span className="countdown-separator font-display text-lg sm:text-2xl font-bold text-[color:var(--countdown-accent)] select-none shrink-0">
               :
             </span>
             <TimeCard value={time.minutes} label="Minutes" />
-            <span className="font-display text-lg sm:text-2xl font-bold text-[color:var(--countdown-accent)] select-none shrink-0">
+            <span className="countdown-separator font-display text-lg sm:text-2xl font-bold text-[color:var(--countdown-accent)] select-none shrink-0">
               :
             </span>
             <TimeCard value={time.seconds} label="Secondes" highlight />
@@ -380,7 +380,7 @@ function TimeCard({
   const safeVal = Number.isFinite(value) ? Math.max(0, value) : 0;
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-xl border py-2 px-1.5 text-center backdrop-blur-md transition min-w-[56px] w-14 sm:min-w-[70px] sm:w-[72px] md:min-w-[76px] md:w-20 shrink-0 ${
+      className={`countdown-tile flex flex-col items-center justify-center rounded-xl border py-2 px-1.5 text-center backdrop-blur-md transition min-w-[56px] w-14 sm:min-w-[70px] sm:w-[72px] md:min-w-[76px] md:w-20 shrink-0 ${
         highlight
           ? "border-[color:var(--countdown-accent)]/60 bg-gradient-to-b from-[color:var(--countdown-accent)]/25 to-[color:var(--countdown-accent)]/40 text-white shadow-lg"
           : "border-white/15 bg-black/50 text-white"
