@@ -32,10 +32,12 @@ const PAGE_CONTEXT: Record<string, AlezanContext> = {
 
 interface AlezanMascotProps {
   context?: AlezanContext;
+  /** « hero » : grande Alezouille posée dans l'en-tête de l'accueil, au lieu de flotter */
+  variant?: "floating" | "hero";
 }
 
 /** Alezouille accueille les scouts avec un message lié à la page. */
-export function AlezanMascot({ context }: AlezanMascotProps) {
+export function AlezanMascot({ context, variant = "floating" }: AlezanMascotProps) {
   const { pathname } = useLocation();
   const { user } = useAuth();
   const { theme: currentTheme } = useSeasonalTheme();
@@ -95,6 +97,34 @@ export function AlezanMascot({ context }: AlezanMascotProps) {
           : currentTheme === "valentin"
             ? alezanStValentin
             : alezanClassique;
+
+  // Sur l'accueil du site, Alezouille est dans l'en-tête : pas de deuxième exemplaire
+  if (variant === "floating" && pathname === "/") return null;
+
+  if (variant === "hero") {
+    return (
+      <aside
+        aria-label="Le message d'Alezouille"
+        className="flex items-end justify-end gap-3 lg:flex-col lg:items-center lg:gap-4"
+      >
+        <p
+          role="status"
+          className="relative mb-12 max-w-[17rem] rounded-3xl bg-card px-4 py-3 text-[15px] font-medium leading-snug text-card-foreground shadow-lg after:absolute after:-right-1.5 after:bottom-5 after:h-4 after:w-4 after:rotate-45 after:rounded-[3px] after:bg-card lg:mb-0 lg:px-5 lg:py-4 lg:text-base lg:after:-bottom-1.5 lg:after:left-1/2 lg:after:right-auto"
+        >
+          {birthdayGreeting}
+        </p>
+        <img
+          src={currentImage}
+          alt="Alezouille, le compagnon de route de la troupe"
+          className={
+            birthdayMode
+              ? "h-28 w-40 shrink-0 object-contain lg:h-52 lg:w-80"
+              : "h-36 w-32 shrink-0 object-contain object-bottom lg:h-64 lg:w-64"
+          }
+        />
+      </aside>
+    );
+  }
 
   return (
     <aside

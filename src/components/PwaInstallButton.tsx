@@ -60,7 +60,7 @@ export function PwaInstallButton() {
         onClick={() => void install()}
         title="Installer ALEZAN 42 sur ce téléphone"
         aria-label="Installer ALEZAN 42 sur ce téléphone"
-        className="h-9 gap-1.5 rounded-lg px-2.5 text-white/90 hover:bg-white/15 hover:text-white"
+        className="h-10 gap-1.5 rounded-full px-3 text-muted-foreground hover:bg-muted hover:text-foreground"
       >
         <Download className="h-4 w-4" />
         <span className="hidden sm:inline">Installer</span>

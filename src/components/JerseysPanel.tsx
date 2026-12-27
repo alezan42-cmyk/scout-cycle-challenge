@@ -62,7 +62,7 @@ function Holder({
             <div className="truncate text-xs text-muted-foreground">
               {holder.patrol_name} ·{" "}
               {isYellow || isWhite
-                ? `${holder.km.toFixed(1)} km${isWhite && holder.scout_year ? ` · ${holder.scout_year}${holder.scout_year === 1 ? "re" : "e"} année` : ""}`
+                ? `${holder.km.toLocaleString("fr-BE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km${isWhite && holder.scout_year ? ` · ${holder.scout_year}${holder.scout_year === 1 ? "re" : "e"} année` : ""}`
                 : `${Math.round(holder.dplus).toLocaleString("fr-BE")} m D+`}
             </div>
           </>

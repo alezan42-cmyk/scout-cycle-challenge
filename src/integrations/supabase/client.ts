@@ -2,6 +2,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 import { createMockSupabaseClient } from "./mock-client";
+import { testSiteResponse } from "@/lib/testSite";
 
 function isNewSupabaseApiKey(value: string): boolean {
   return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
@@ -9,6 +10,10 @@ function isNewSupabaseApiKey(value: string): boolean {
 
 function createSupabaseFetch(supabaseKey: string): typeof fetch {
   return (input, init) => {
+    // Version de test : aucune écriture ne part vers la vraie base
+    const blocked = testSiteResponse(input, init);
+    if (blocked) return Promise.resolve(blocked);
+
     const headers = new Headers(
       typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined,
     );
